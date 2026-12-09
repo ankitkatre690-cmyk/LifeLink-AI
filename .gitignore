@@ -1,0 +1,25 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+*.iml
+
+# project-local toolchain (SDK + gradle downloads)
+.tooling/
+
+# server runtime data
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm
+server/data/evidence/
+server/node_modules/
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+.env

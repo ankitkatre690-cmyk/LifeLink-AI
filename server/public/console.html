@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RESQ — Dispatch console</title>
+<link rel="stylesheet" href="/app.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">R</div>
+    <div><h1>RESQ Dispatch</h1><small>Emergency Response &amp; Women Safety</small></div>
+  </div>
+  <div class="grow"></div>
+  <div class="conn" id="conn"><span class="dot" id="conn-dot"></span><span id="conn-text">offline</span></div>
+  <div class="conn" id="presence"></div>
+  <div class="row" id="user-box" style="display:none">
+    <span class="tiny muted" id="user-name"></span>
+    <button class="small ghost" id="logout-btn">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section id="login-view" class="login-wrap">
+    <div class="panel">
+      <div class="head"><h2>Responder sign in</h2></div>
+      <div class="body">
+        <form id="login-form">
+          <label class="field"><span>Badge ID</span><input id="badge" autocomplete="username" placeholder="RSP-101" required /></label>
+          <label class="field"><span>PIN</span><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required /></label>
+          <button class="primary block" type="submit">Sign in to dispatch</button>
+        </form>
+        <button class="small ghost block" id="to-register" type="button" style="margin-top:4px">New here? Create an account</button>
+        <div class="creds">
+          Demo — <code>RSP-101</code>/<code>4321</code> ambulance ·
+          <code>POL-201</code>/<code>4321</code> police ·
+          <code>ADM-301</code>/<code>4321</code> hospital desk.<br />
+          Citizen accounts sign in here too — a citizen is the person in the accident and presses
+          SOS; a family account watches one phone number.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register-view" class="login-wrap hidden">
+    <div class="panel">
+      <div class="head">
+        <h2 class="grow">Create an account</h2>
+        <button class="small ghost" id="to-login" type="button">Back to sign in</button>
+      </div>
+      <div class="body">
+        <form id="register-form">
+          <label class="field"><span>Role</span>
+            <select id="reg-role" required>
+              <option value="AMBULANCE">Ambulance — medical pickups</option>
+              <option value="POLICE">Police — assault &amp; women safety</option>
+              <option value="HOSPITAL_ADMIN">Hospital desk — beds &amp; intake</option>
+              <option value="CITIZEN">Citizen — I had the accident, send me help</option>
+              <option value="FAMILY">Family member — watch one person's accidents</option>
+            </select>
+          </label>
+          <label class="field hidden" id="reg-watch-field"><span>Whose accidents should reach you?</span><input id="reg-watches" inputmode="numeric" placeholder="Their 10-digit phone number" /></label>
+          <label class="field"><span>Badge ID</span><input id="reg-badge" autocomplete="username" placeholder="POL-808" required /></label>
+          <label class="field"><span>Name on the badge</span><input id="reg-name" placeholder="Full name" required /></label>
+          <label class="field"><span>Station / unit</span><input id="reg-station" placeholder="Optional" /></label>
+          <label class="field"><span>Duty phone</span><input id="reg-phone" placeholder="Optional" /></label>
+          <div class="row">
+            <label class="field grow"><span>PIN (4–6 digits)</span><input id="reg-pin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" required /></label>
+            <label class="field grow"><span>Confirm PIN</span><input id="reg-pin2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" required /></label>
+          </div>
+          <button class="primary block" type="submit">Create account</button>
+        </form>
+        <div class="creds">
+          The id and PIN you set here sign you in on this console <em>and</em> in the RESQ app,
+          and the role decides what you see: staff land on their queue, citizens and family
+          members get the accident alerts pushed to them. An id can only be registered once.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITIZEN / FAMILY WATCH -->
+  <section id="watch-view" class="hidden">
+    <div class="stats" id="watch-stats"></div>
+    <div class="workspace">
+      <div class="panel" id="watch-sos-panel">
+        <div class="head"><h2 class="grow">I was in an accident — send help</h2></div>
+        <div class="body">
+          <p class="tiny muted" style="margin-bottom:10px">You are the injured person. This puts
+          your own accident into the dispatch queue with your name, your number and your location,
+          and notifies the family watching your number at the same moment.</p>
+          <label class="field"><span>What happened? (optional)</span><input id="watch-sos-note" placeholder="e.g. Bike crash, Karve Road, conscious" /></label>
+          <button class="primary block" id="watch-sos-btn" type="button">Send accident SOS</button>
+          <div class="tiny muted" id="watch-sos-result" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="head">
+          <h2 class="grow" id="watch-list-title">Your accidents</h2>
+          <button class="small ghost" id="watch-refresh" type="button">Refresh</button>
+        </div>
+        <div class="body flush"><div class="queue-list" id="watch-list"></div></div>
+      </div>
+      <div class="panel">
+        <div class="head"><h2 class="grow">Who you are</h2></div>
+        <div class="body" id="watch-profile"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app-view" class="hidden">
+    <div class="stats" id="stats"></div>
+
+    <div class="workspace">
+      <!-- QUEUE -->
+      <div class="panel">
+        <div class="head">
+          <h2 class="grow">Incident queue</h2>
+          <select id="filter" style="width:auto; padding:5px 8px; font-size:12px">
+            <option value="OPEN">Open only</option>
+            <option value="ALL">All</option>
+            <option value="WOMEN_SAFETY">Women safety</option>
+            <option value="ACCIDENT">Accidents</option>
+            <option value="CITIZEN">Citizen reports</option>
+          </select>
+        </div>
+        <div class="body flush">
+          <div class="queue-list" id="queue"></div>
+        </div>
+      </div>
+
+      <!-- DETAIL -->
+      <div class="panel" id="detail-panel">
+        <div class="head">
+          <h2 class="grow" id="detail-title">No incident selected</h2>
+          <span id="detail-status"></span>
+        </div>
+        <div class="body" id="detail-body">
+          <p class="muted">Select an incident from the queue. New sensor and keyword alerts appear here automatically.</p>
+        </div>
+        <div class="actions hidden" id="detail-actions"></div>
+      </div>
+
+      <!-- HOSPITALS -->
+      <div class="panel col-hospitals">
+        <div class="head"><h2 class="grow">Hospital availability</h2><button class="small ghost" id="refresh-hosp">Refresh</button></div>
+        <div class="body flush">
+          <div id="hospital-list" style="max-height:340px; overflow-y:auto"></div>
+        </div>
+        <div class="body" style="border-top:1px solid var(--line)" id="bed-editor">
+          <h3 style="margin-bottom:8px">Update a facility</h3>
+          <label class="field"><span>Hospital</span><select id="bed-hospital"></select></label>
+          <div class="row">
+            <label class="field grow" style="margin-bottom:8px"><span>General beds free</span><input id="bed-general" type="number" min="0" /></label>
+            <label class="field grow" style="margin-bottom:8px"><span>ICU beds free</span><input id="bed-icu" type="number" min="0" /></label>
+          </div>
+          <button class="block small" id="bed-save">Save availability</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/console.js"></script>
+</body>
+</html>

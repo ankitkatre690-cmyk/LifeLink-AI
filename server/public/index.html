@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RESQ — Emergency Response &amp; Women Safety</title>
+<link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">R</div>
+    <div><h1>RESQ</h1><small>Emergency Response &amp; Women Safety</small></div>
+  </div>
+  <div class="grow"></div>
+  <a class="btn small" href="/api/health" target="_blank" rel="noopener">API health</a>
+</header>
+
+<main>
+  <div class="grid" style="max-width: 880px; margin: 20px auto;">
+    <div class="panel">
+      <div class="head"><h2>Responder console</h2></div>
+      <div class="body">
+        <p class="muted" style="margin-top:0">
+          Live incident queue, casualty verification (P1–P4), hospital bed availability and on-scene confirmation.
+        </p>
+        <a class="btn primary" href="/console">Open dispatch console</a>
+        <div class="creds">
+          Demo logins — <code>RSP-101</code> / <code>4321</code> (ambulance) ·
+          <code>POL-201</code> / <code>4321</code> (police) ·
+          <code>ADM-301</code> / <code>4321</code> (hospital bed desk)
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="head"><h2>How the loop works</h2></div>
+      <div class="body">
+        <ol class="muted" style="margin:0; padding-left:18px; line-height:1.9">
+          <li>Phone detects a crash from accelerometer + gyroscope, or hears <b>“help me”</b> in women-safety mode.</li>
+          <li>A 20-second countdown lets the user cancel a false alarm.</li>
+          <li>Alert + live GPS goes to the server; SMS fallback goes to guardians if data fails.</li>
+          <li>Responders get it instantly, verify casualty level on scene and reserve a hospital bed.</li>
+          <li>Family opens a private tracking link and follows the same live status.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="head"><h2>Demo data</h2></div>
+      <div class="body muted">
+        Hospital and police rows are a seeded dataset for Pune (approximate coordinates, illustrative bed counts).
+        Availability is updated by responders inside this console — it is not a live hospital feed.
+        See <code>docs/ARCHITECTURE.md</code>.
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

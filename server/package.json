@@ -1,0 +1,16 @@
+{
+  "name": "resq-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RESQ emergency response + women safety backend (Bun, zero runtime dependencies)",
+  "scripts": {
+    "start": "bun run src/server.ts",
+    "dev": "bun --hot run src/server.ts",
+    "reset": "rm -f data/resq.db data/resq.db-wal data/resq.db-shm",
+    "test": "bun test"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

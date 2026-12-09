@@ -1,0 +1,155 @@
+{
+  // Ctrl+Shift+B runs the default task (server); Ctrl+Shift+P -> "Tasks: Run Task" for the rest.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Server: run",
+      "detail": "bun run src/server.ts on http://127.0.0.1:8090",
+      "type": "shell",
+      "command": "bun run src/server.ts",
+      "options": {
+        "cwd": "${workspaceFolder}/server",
+        // bun is not on PATH on this machine; prepend its folder for this task only.
+        "env": {
+          "PATH": "C:\\Users\\ankit\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\bun;${env:PATH}"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Server: dev (hot reload)",
+      "detail": "bun --hot run src/server.ts — restarts on file save",
+      "type": "shell",
+      "command": "bun --hot run src/server.ts",
+      "options": {
+        "cwd": "${workspaceFolder}/server",
+        "env": {
+          "PATH": "C:\\Users\\ankit\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\bun;${env:PATH}"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "Server: LAN (0.0.0.0)",
+      "detail": "Reachable from a phone on the same Wi-Fi",
+      "type": "shell",
+      "command": "bun run src/server.ts",
+      "options": {
+        "cwd": "${workspaceFolder}/server",
+        "env": {
+          "HOST": "0.0.0.0",
+          "PATH": "C:\\Users\\ankit\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\bun;${env:PATH}"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "Server: health check",
+      "detail": "curl /api/health (should print {\"ok\":true,...})",
+      "type": "shell",
+      "command": "curl -s http://127.0.0.1:8090/api/health",
+      "options": { "cwd": "${workspaceFolder}/server" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "Server: smoke test",
+      "detail": "38-check end-to-end API test",
+      "type": "shell",
+      "command": "bun run smoke-test.ts",
+      "options": {
+        "cwd": "${workspaceFolder}/server",
+        "env": {
+          "PATH": "C:\\Users\\ankit\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\bun;${env:PATH}"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Android: build debug APK",
+      "detail": "app/build/outputs/apk/debug/app-debug.apk",
+      "type": "shell",
+      "command": "${workspaceFolder}\\android\\gradlew.bat",
+      "args": [
+        ":app:assembleDebug",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx1024m"
+      ],
+      "options": { "cwd": "${workspaceFolder}/android" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "group": "build"
+    },
+    {
+      "label": "Android: install debug",
+      "detail": "Build and install on the running emulator / USB device",
+      "type": "shell",
+      "command": "${workspaceFolder}\\android\\gradlew.bat",
+      "args": [
+        ":app:installDebug",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx1024m"
+      ],
+      "options": { "cwd": "${workspaceFolder}/android" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Android: build signed release APK",
+      "detail": "Signed with keystore.properties; server URL = https://lifelink-server.fly.dev",
+      "type": "shell",
+      "command": "${workspaceFolder}\\android\\gradlew.bat",
+      "args": [
+        ":app:assembleRelease",
+        "-PlifelinkServerUrl=https://lifelink-server.fly.dev",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx1024m"
+      ],
+      "options": { "cwd": "${workspaceFolder}/android" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Android: unit tests",
+      "detail": "crash detector + keyword matcher",
+      "type": "shell",
+      "command": "${workspaceFolder}\\android\\gradlew.bat",
+      "args": [
+        ":app:testDebugUnitTest",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx1024m"
+      ],
+      "options": { "cwd": "${workspaceFolder}/android" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Android: adb devices",
+      "detail": "See attached emulators / phones",
+      "type": "shell",
+      "command": "${workspaceFolder}/.tooling/android-sdk/platform-tools/adb.exe devices",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Android: adb reverse 8090",
+      "detail": "For a real phone over USB: then set Server URL to http://127.0.0.1:8090",
+      "type": "shell",
+      "command": "${workspaceFolder}/.tooling/android-sdk/platform-tools/adb.exe reverse tcp:8090 tcp:8090",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Fly.io config for the LIFE-LINK Bun + SQLite backend.
+# Rename `app` to something globally unique (e.g. lifelink-yourname) or let
+# `fly launch` do it. Region: bom = Mumbai; change to the one nearest users.
+
+app = "lifelink-server"
+primary_region = "bom"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "8080"
+  DATA_DIR = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+# Persistent disk: SQLite database + evidence audio live here, not in the image.
+[[mounts]]
+  source = "lifelink_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIFE-LINK</string>
+    <string name="app_tagline">Emergency response &amp; women safety</string>
+
+    <string name="channel_crash">Crash detection</string>
+    <string name="channel_voice">Women safety listening</string>
+    <string name="channel_alerts">Emergency alerts</string>
+    <string name="channel_tracking">Live location sharing</string>
+
+    <string name="sos_hint">Hold to send SOS</string>
+    <string name="arm_crash">Crash detection</string>
+    <string name="arm_women">Women safety mode</string>
+</resources>
