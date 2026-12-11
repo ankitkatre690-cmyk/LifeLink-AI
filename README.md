@@ -1,4 +1,4 @@
-# RESQ — Emergency Response & Women Safety
+Life-Link AI: An Intelligent AI Powered Platform for Personal Safety, Women Safety, Emergency Detection, Real-Time Alerting, and Coordinated Response.
 
 An end-to-end accident and personal-safety system:
 
